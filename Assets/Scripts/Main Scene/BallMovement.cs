@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class BallMovement : MonoBehaviour
 {
-    public float BallSpeed = 8f;
+    // public float BallSpeed = 8f ;
     public Rigidbody2D rb;
 
     private Vector2 lastFrameVelocity;
@@ -12,13 +12,13 @@ public class BallMovement : MonoBehaviour
     {
         if (rb == null) rb = GetComponent<Rigidbody2D>();
 
+        rb.velocity = rb.velocity.normalized * GameSettings.Instance.ballSpeed;  //menutest
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = 0f;
     }
 
     void Update()
     {
-        if (Time.timeScale == 0f) return;
         lastFrameVelocity = rb.velocity;
     }
 

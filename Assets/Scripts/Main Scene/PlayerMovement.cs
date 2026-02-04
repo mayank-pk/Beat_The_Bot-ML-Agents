@@ -26,7 +26,6 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (Time.timeScale == 0f) return;
         // Force X velocity to 0, only move in Y
         rb.velocity = new Vector2(0f, moveInput * PlayerSpeed);
     }

@@ -6,6 +6,15 @@ public class PauseManager : MonoBehaviour
     public GameObject pauseCanvas;
     private bool isPaused = false;
 
+    void Awake()
+    {
+        Time.timeScale = 1f;
+        isPaused = false;
+
+        if (pauseCanvas != null)
+            pauseCanvas.SetActive(false);
+    }
+        
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
